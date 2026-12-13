@@ -1,5 +1,6 @@
 """Directional derivatives of broadcast special-function and wave records."""
 
+import mpmath as mp
 import numpy as np
 import pytest
 from numpy.testing import assert_allclose
@@ -8,6 +9,26 @@ from treams_rs import diff, special
 from treams_rs.testing import check_pushforward
 
 pytestmark = pytest.mark.gradients
+
+
+@pytest.mark.reference
+@pytest.mark.physics
+def test_hankel_large_argument_radial_flux():
+    # complex-bessel 0.3.0 returned zero here in the large-order expansion.
+    order, x = 86, 1e9
+    with mp.workdps(50):
+        expected = complex(mp.hankel1(order, x))
+        slope = complex(mp.diff(lambda z: mp.hankel1(order, z), x))
+
+    value, context = diff.bessel(order, x + 0j, function="h1")
+    derivative = context.pushforward(np.array(1 + 0j))
+    # Rounding the oscillatory phase costs O(eps * x) in relative accuracy.
+    assert_allclose(
+        [special.hankel1(order, x), value], expected, rtol=np.finfo(float).eps * x
+    )
+    assert_allclose(derivative, slope, rtol=1e-13)
+    # The outgoing cylindrical wave carries constant radial flux by the Wronskian.
+    assert_allclose(x * np.imag(np.conj(value) * derivative), 2 / np.pi, rtol=1e-13)
 
 
 @pytest.mark.parametrize("function", ["j", "y", "h1", "h2"])
