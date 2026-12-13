@@ -14,6 +14,18 @@ use crate::Complex;
 /// The Euler-Mascheroni constant.
 pub(crate) const EULER: f64 = std::f64::consts::EULER_GAMMA;
 
+/// Fused Euclidean norm when the squared magnitude stays normal.
+#[inline]
+#[allow(
+    clippy::imprecise_flops,
+    reason = "The scale check confines the fused path to normal squared magnitudes"
+)]
+pub(crate) fn bounded_hypot(a: f64, b: f64) -> Option<f64> {
+    (1e-150..=1e150)
+        .contains(&a.abs().max(b.abs()))
+        .then(|| a.mul_add(a, b * b).sqrt())
+}
+
 /// The principal square root of `z`, equal to `z.sqrt()` up to rounding.
 ///
 /// The algebraic form avoids the `atan2`, `sin` and `cos` of num-complex's polar form.
@@ -25,11 +37,10 @@ pub(crate) fn complex_sqrt(z: Complex) -> Complex {
     if z.im == 0.0 || !finite(z) {
         return z.sqrt();
     }
-    let scale = z.re.abs().max(z.im.abs());
-    if !(1e-150..=1e150).contains(&scale) {
+    let Some(norm) = bounded_hypot(z.re, z.im) else {
+        let scale = z.re.abs().max(z.im.abs());
         return complex_sqrt(z / scale) * scale.sqrt();
-    }
-    let norm = z.re.mul_add(z.re, z.im * z.im).sqrt();
+    };
     let dominant = norm.midpoint(z.re.abs()).sqrt();
     if z.re >= 0.0 {
         Complex::new(dominant, z.im / (2.0 * dominant))

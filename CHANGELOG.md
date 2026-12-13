@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Support uv 0.13 in development and restore the framework dependency checks
+  and Clippy checks on stable Rust.
+
 ## 0.2.2 (2026-10-09)
 
 Improve equilibrated solve accuracy and report overflowing outputs and refused

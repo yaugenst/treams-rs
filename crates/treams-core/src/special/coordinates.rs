@@ -7,7 +7,10 @@
 //! in treams.
 #![allow(clippy::indexing_slicing)] // Fixed Cartesian triples.
 
-use crate::{Complex, Error, Result, numerics::finite};
+use crate::{
+    Complex, Error, Result,
+    numerics::{bounded_hypot, finite},
+};
 
 /// Coordinate conversion; vector positions are expressed in the input system.
 ///
@@ -49,12 +52,7 @@ impl Transform {
 /// elsewhere.
 #[inline]
 fn radius(a: f64, b: f64) -> f64 {
-    let scale = a.abs().max(b.abs());
-    if (1e-150..=1e150).contains(&scale) {
-        a.mul_add(a, b * b).sqrt()
-    } else {
-        a.hypot(b)
-    }
+    bounded_hypot(a, b).unwrap_or_else(|| a.hypot(b))
 }
 
 /// Checks that every component is finite.
