@@ -4,6 +4,8 @@
 
 - Support uv 0.13 in development and restore the framework dependency checks
   and Clippy checks on stable Rust.
+- Compare builds with the active Python's native library when a checkout
+  contains builds for several Python versions.
 
 ## 0.2.2 (2026-10-09)
 
