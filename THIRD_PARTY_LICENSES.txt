@@ -363,8 +363,8 @@ DEALINGS IN THE SOFTWARE.
 
 
 ===============================================================================
-complex-bessel 0.3.0
-Source: https://crates.io/crates/complex-bessel/0.3.0
+complex-bessel 0.5.0
+Source: https://crates.io/crates/complex-bessel/0.5.0
 Declared license: MIT OR Apache-2.0; distributed under MIT.
 ===============================================================================
 
