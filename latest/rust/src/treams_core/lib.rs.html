@@ -170,9 +170,9 @@
 <a href=#170 id=170 data-nosnippet>170</a>//!
 <a href=#171 id=171 data-nosnippet>171</a>//! ## Parallelism and reproducibility
 <a href=#172 id=172 data-nosnippet>172</a>//!
-<a href=#173 id=173 data-nosnippet>173</a>//! Rayon runs independent items in parallel, on the pool of [`threads`], once their
-<a href=#174 id=174 data-nosnippet>174</a>//! number reaches a threshold; [`numerics::parallel`](numerics/parallel/index.html)
-<a href=#175 id=175 data-nosnippet>175</a>//! lists every threshold. The elementwise evaluations and the helpers there keep every
+<a href=#173 id=173 data-nosnippet>173</a>//! Rayon runs independent items in parallel on the pool of [`threads`] once their
+<a href=#174 id=174 data-nosnippet>174</a>//! number reaches a threshold. The private module `numerics::parallel` lists
+<a href=#175 id=175 data-nosnippet>175</a>//! every threshold. The elementwise evaluations and the helpers there keep every
 <a href=#176 id=176 data-nosnippet>176</a>//! output in index order. A pullback that adds over items splits them into chunks
 <a href=#177 id=177 data-nosnippet>177</a>//! fixed by the item count, or into blocks fixed by the shape, and adds the partial
 <a href=#178 id=178 data-nosnippet>178</a>//! sums in order, so the thread count sets how many workers run the chunks but never

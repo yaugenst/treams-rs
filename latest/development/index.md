@@ -2,9 +2,9 @@
 
 ## Setup
 
-You need CPython 3.12–3.15, [uv](https://docs.astral.sh/uv/) 0.12.18 or later
-in the 0.12 series, [just](https://just.systems/) and Rust 1.94.0, pinned in
-[`rust-toolchain.toml`](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/rust-toolchain.toml). Use Python 3.12 or 3.13
+You need CPython 3.12–3.15, [uv](https://docs.astral.sh/uv/) 0.12.18 or later,
+[just](https://just.systems/) and Rust 1.94.0, pinned in
+[`rust-toolchain.toml`](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/rust-toolchain.toml). Use Python 3.12 or 3.13
 for the complete reference suite. From the repository root:
 
 ```sh
@@ -16,7 +16,8 @@ uv run --no-sync pre-commit install
 - `uv sync` installs the development tools and the test references: treams
   0.4.7, SciPy and mpmath. treams-rs itself needs only NumPy. Historical
   comparisons against treams 0.4.5 retain that version in their evidence.
-- JAX, PyTorch and HIPS Autograd are optional; without them their adapter tests skip.
+- JAX, PyTorch and HIPS Autograd are optional for running tests. Their adapter
+  tests skip when absent. Install all three for the Pyrefly check in `just ci`.
 - `just build-ext` compiles the extension into `.venv`. Run it again after
   every change under `crates/`.
 
@@ -47,15 +48,15 @@ and appear in the test summary; independent tests still run. On 3.12 and
 ## Repository hooks
 
 `uv run --no-sync pre-commit install` installs both the `pre-commit` and
-`commit-msg` hooks from [`.pre-commit-config.yaml`](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/.pre-commit-config.yaml).
+`commit-msg` hooks from [`.pre-commit-config.yaml`](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/.pre-commit-config.yaml).
 Git worktrees share these hooks. Their first run downloads the hook tools.
 
 | Hooks | Checks |
 | --- | --- |
 | `pre-commit-hooks` | Whitespace, final newlines, line endings, YAML and JSON, conflict markers, symlinks, file sizes and private keys |
-| `markdownlint-cli2` | Markdown formatting with [`.markdownlint-cli2.yaml`](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/.markdownlint-cli2.yaml); needs Node 22 or newer, which pre-commit downloads if Node is absent |
+| `markdownlint-cli2` | Markdown formatting with [`.markdownlint-cli2.yaml`](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/.markdownlint-cli2.yaml); needs Node 22 or newer, which pre-commit downloads if Node is absent |
 | `taplo-format` | TOML formatting |
-| `typos` | Spelling, with exceptions in [`_typos.toml`](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/_typos.toml) |
+| `typos` | Spelling, with exceptions in [`_typos.toml`](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/_typos.toml) |
 | `commitizen` | Conventional Commit messages: `type(optional scope): subject` |
 | Local `just` hooks | rustfmt, Clippy, Ruff and Pyrefly using the locked tools |
 
@@ -64,7 +65,7 @@ Review and stage any automatic formatting changes before committing again.
 whole repository. Commitizen checks messages; it does not manage versions.
 `Cargo.toml` sets the package version ([releasing](releasing.md)). Fix
 generated documentation in its source or in
-[`scripts/generate_docs.py`](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/scripts/generate_docs.py), then run
+[`scripts/generate_docs.py`](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/scripts/generate_docs.py), then run
 `just docs`.
 
 ## Checks
@@ -91,7 +92,7 @@ The Python tests include the check that the generated reference pages and
 rustfmt, Clippy, Ruff, Pyrefly and `just docs-check`. `just check-static` runs
 all of them except `just docs-check`, which needs a built extension. Use
 `just check` while you work and `just ci` before you open a pull request. The
-[`justfile`](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/justfile) holds the exact commands.
+[`justfile`](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/justfile) holds the exact commands.
 
 ## Workflows
 
@@ -100,12 +101,12 @@ exact source revision, as described in [releasing](releasing.md).
 
 | Workflow | Runs on | Runs |
 |---|---|---|
-| [CI](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/.github/workflows/ci.yml) | pull requests and pushes to `main` | Python 3.12–3.15, supported dependency bounds, Rust checks, coverage, repository checks, the host release wheel, native wheels, documentation and a history secret scan |
-| [Native Wheels](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/.github/workflows/native-wheels.yml) | called by CI and Release Candidate, or by hand | All [supported wheels](../getting-started/install.md#install-from-pypi), installed-wheel checks and a source-distribution rebuild |
-| [Docs](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/.github/workflows/docs.yml) | called by CI, publication and manual [Deploy docs](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/.github/workflows/deploy-docs.yml) | Strict Material site build and rustdoc; mike maintains `dev`, released versions and the `latest` alias, then the complete site is deployed through a GitHub Pages artifact |
-| [Release Candidate](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/.github/workflows/release-candidate.yml) | called by Publish Release | Verify the source revision and build distribution files that cannot change during publication |
-| [Publish Release](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/.github/workflows/publish-release.yml) | repository dispatch with event type `release` | Build and test the candidate, try it on TestPyPI (advisory), wait for the operator's tag and approval, then publish to PyPI and deploy release documentation |
-| [Formal](https://github.com/yaugenst/treams-rs/blob/e464d5fea94749223e22fe80c2ba5a53b7426950/.github/workflows/formal.yml) | pull requests and pushes that change `formal/`, a Rust file with a Lean model, the `justfile` or the workflow | `just formal` |
+| [CI](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/.github/workflows/ci.yml) | pull requests and pushes to `main` | Python 3.12–3.15, supported dependency bounds, Rust checks, coverage, repository checks, the host release wheel, native wheels, documentation and a history secret scan |
+| [Native Wheels](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/.github/workflows/native-wheels.yml) | called by CI and Release Candidate, or by hand | All [supported wheels](../getting-started/install.md#install-from-pypi), installed-wheel checks and a source-distribution rebuild |
+| [Docs](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/.github/workflows/docs.yml) | called by CI, publication and manual [Deploy docs](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/.github/workflows/deploy-docs.yml) | Strict Material site build and rustdoc; mike maintains `dev`, released versions and the `latest` alias, then the complete site is deployed through a GitHub Pages artifact |
+| [Release Candidate](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/.github/workflows/release-candidate.yml) | called by Publish Release | Verify the source revision and build distribution files that cannot change during publication |
+| [Publish Release](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/.github/workflows/publish-release.yml) | repository dispatch with event type `release` | Build and test the candidate, try it on TestPyPI (advisory), wait for the operator's tag and approval, then publish to PyPI and deploy release documentation |
+| [Formal](https://github.com/yaugenst/treams-rs/blob/026304f57c369bdfebc6cd9e126a9ffe443b1145/.github/workflows/formal.yml) | pull requests and pushes that change `formal/`, a Rust file with a Lean model, the `justfile` or the workflow | `just formal` |
 
 CI runs the complete reference suite on Python 3.12 and 3.13 and the available
 tests on 3.14 and 3.15. Separate jobs cover NumPy 2.1–2.5, all declared
@@ -170,4 +171,4 @@ changing one of those Rust functions, update its Lean definition and run
 `just formal`. It needs [elan](https://github.com/leanprover/elan) and runs
 in its own workflow, not in `just ci`. `cargo test` compares `cube`, `degrees`
 and `harmonics` with the Lean output in
-[`formal/golden/`](https://github.com/yaugenst/treams-rs/tree/e464d5fea94749223e22fe80c2ba5a53b7426950/formal/golden).
+[`formal/golden/`](https://github.com/yaugenst/treams-rs/tree/026304f57c369bdfebc6cd9e126a9ffe443b1145/formal/golden).
