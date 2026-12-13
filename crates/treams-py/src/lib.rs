@@ -187,6 +187,10 @@
 //! tests of the changed functions.
 // PyO3 extracts owned borrow guards by value; array shapes are validated before indexing.
 #![allow(clippy::needless_pass_by_value, clippy::indexing_slicing)]
+#![allow(
+    clippy::used_underscore_items,
+    reason = "PyO3 calls the private Python methods _state, _state_spec and _from_state"
+)]
 
 // Shared infrastructure: pullback contexts, broadcasting, array conversion and
 // argument parsing. The domain files follow by layer of treams-core.

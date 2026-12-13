@@ -170,9 +170,9 @@
 //!
 //! ## Parallelism and reproducibility
 //!
-//! Rayon runs independent items in parallel, on the pool of [`threads`], once their
-//! number reaches a threshold; [`numerics::parallel`](numerics/parallel/index.html)
-//! lists every threshold. The elementwise evaluations and the helpers there keep every
+//! Rayon runs independent items in parallel on the pool of [`threads`] once their
+//! number reaches a threshold. The private module `numerics::parallel` lists
+//! every threshold. The elementwise evaluations and the helpers there keep every
 //! output in index order. A pullback that adds over items splits them into chunks
 //! fixed by the item count, or into blocks fixed by the shape, and adds the partial
 //! sums in order, so the thread count sets how many workers run the chunks but never
