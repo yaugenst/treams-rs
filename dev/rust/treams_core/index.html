@@ -149,9 +149,9 @@ gradient buffers and other allocations can still abort when refused.
 Branch on typed error identity, not display text, and propagate resource and
 programming errors through numerical fallback.</p>
 <h3 id="parallelism-and-reproducibility"><a class="doc-anchor" href="#parallelism-and-reproducibility">§</a>Parallelism and reproducibility</h3>
-<p>Rayon runs independent items in parallel, on the pool of <a href="threads/index.html" title="mod treams_core::threads"><code>threads</code></a>, once their
-number reaches a threshold; <a href="numerics/parallel/index.html"><code>numerics::parallel</code></a>
-lists every threshold. The elementwise evaluations and the helpers there keep every
+<p>Rayon runs independent items in parallel on the pool of <a href="threads/index.html" title="mod treams_core::threads"><code>threads</code></a> once their
+number reaches a threshold. The private module <code>numerics::parallel</code> lists
+every threshold. The elementwise evaluations and the helpers there keep every
 output in index order. A pullback that adds over items splits them into chunks
 fixed by the item count, or into blocks fixed by the shape, and adds the partial
 sums in order, so the thread count sets how many workers run the chunks but never
