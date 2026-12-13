@@ -3871,6 +3871,8 @@
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Permanent link">&para;</a></h1>
 <h2 id="unreleased">Unreleased<a class="headerlink" href="#unreleased" title="Permanent link">&para;</a></h2>
 <ul>
+<li>Update complex-bessel to 0.5.0. This fixes Hankel functions returning zero
+  for large arguments, including <code>special.hankel1(86, 1e9)</code>.</li>
 <li>Support uv 0.13 in development and restore the framework dependency checks
   and Clippy checks on stable Rust.</li>
 <li>Compare builds with the active Python's native library when a checkout
