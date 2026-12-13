@@ -156,6 +156,7 @@ UNLINKED = {
     ".venv",
     "target",
     "dist",
+    "site",
     ".git",
     "formal/.lake",
     "benchmarks/results",
