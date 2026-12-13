@@ -6,8 +6,8 @@ description: Set up a development checkout, run the checks that hosted CI runs, 
 
 ## Setup
 
-You need CPython 3.12–3.15, [uv](https://docs.astral.sh/uv/) 0.12.18 or later
-in the 0.12 series, [just](https://just.systems/) and Rust 1.94.0, pinned in
+You need CPython 3.12–3.15, [uv](https://docs.astral.sh/uv/) 0.12.18 or later,
+[just](https://just.systems/) and Rust 1.94.0, pinned in
 [`rust-toolchain.toml`](../../rust-toolchain.toml). Use Python 3.12 or 3.13
 for the complete reference suite. From the repository root:
 
@@ -20,7 +20,8 @@ uv run --no-sync pre-commit install
 - `uv sync` installs the development tools and the test references: treams
   0.4.7, SciPy and mpmath. treams-rs itself needs only NumPy. Historical
   comparisons against treams 0.4.5 retain that version in their evidence.
-- JAX, PyTorch and HIPS Autograd are optional; without them their adapter tests skip.
+- JAX, PyTorch and HIPS Autograd are optional for running tests. Their adapter
+  tests skip when absent. Install all three for the Pyrefly check in `just ci`.
 - `just build-ext` compiles the extension into `.venv`. Run it again after
   every change under `crates/`.
 

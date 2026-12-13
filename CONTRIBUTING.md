@@ -19,22 +19,22 @@ report, numerical discrepancy or feature request.
 
 ## Development setup
 
-The core supports CPython 3.12–3.15; use 3.12 or 3.13 for the complete
-reference suite. You also need [uv](https://docs.astral.sh/uv/) 0.12.18 or later
-in the 0.12 series, [just](https://just.systems/) and Rust 1.94.0, pinned in
-[`rust-toolchain.toml`](rust-toolchain.toml). From the repository root:
+The core supports CPython 3.12–3.15. Use 3.12 or 3.13 for the complete
+reference suite. You also need [uv](https://docs.astral.sh/uv/) 0.12.18 or later,
+[just](https://just.systems/) and Rust 1.94.0, pinned in
+[`rust-toolchain.toml`](rust-toolchain.toml). On Linux, run the following
+from the repository root to reproduce the CI environment.
 
 ```sh
-uv sync --locked --no-install-project --group dev
-just build-ext
+TORCH_CPU_INDEX=https://download.pytorch.org/whl/cpu just ci-python-setup 3.12
 just ci
 ```
 
-`just build-ext` builds the development extension; run Python with
-`uv run --no-sync`. The [development setup](https://yaugenst.github.io/treams-rs/latest/development/#setup)
-adds JAX, HIPS Autograd and the CPU build of PyTorch for the optional adapter tests.
-`just ci` runs the local Rust and Python checks. Hosted CI also checks native
-wheels, dependency bounds and the supported Python versions; use
+`just ci` builds the extension and runs the local Rust and Python checks.
+The type checker needs JAX, HIPS Autograd and PyTorch. For macOS or a
+smaller test environment, follow the [development setup](docs/development/index.md#setup).
+Run Python with `uv run --no-sync`. Hosted CI also checks native
+wheels, dependency bounds and the supported Python versions. Use
 `HYPOTHESIS_PROFILE=ci` for its 100 examples per property.
 
 The development pages on the site cover the rest:
