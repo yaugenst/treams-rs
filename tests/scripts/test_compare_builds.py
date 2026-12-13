@@ -4,6 +4,7 @@ import argparse
 import io
 import json
 import subprocess
+from importlib.machinery import EXTENSION_SUFFIXES
 
 import numpy as np
 import pytest
@@ -101,6 +102,16 @@ def test_summary_uses_paired_ratios_and_fails_on_disagreement():
     assert calls["a"]["passed"]
     assert not calls["b"]["agrees"]
     assert not calls["b"]["passed"]
+
+
+def test_native_library_uses_the_running_python_when_builds_coexist(tmp_path):
+    package = tmp_path / "treams_rs"
+    package.mkdir()
+    (package / "_native.other-python.so").touch()
+    library = package / f"_native{EXTENSION_SUFFIXES[0]}"
+    library.touch()
+
+    assert compare.native_library(tmp_path) == library
 
 
 def test_ref_baseline_requires_the_same_native_sources(monkeypatch):

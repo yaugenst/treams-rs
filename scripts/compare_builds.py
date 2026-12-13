@@ -51,6 +51,7 @@ import tarfile
 import tempfile
 import time
 from contextlib import closing, contextmanager, redirect_stdout
+from importlib.machinery import EXTENSION_SUFFIXES
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -871,11 +872,12 @@ def memory_verdict(baseline_mib: float, candidate_mib: float) -> bool:
 
 
 def native_library(tree: Path) -> Path:
-    found = sorted((tree / "treams_rs").glob("_native*"))
-    found = [path for path in found if path.suffix in (".so", ".pyd", ".dylib")]
-    if len(found) != 1:
-        raise SystemExit(f"expected one built native library in {tree / 'treams_rs'}")
-    return found[0]
+    package = tree / "treams_rs"
+    for suffix in EXTENSION_SUFFIXES:
+        library = package / f"_native{suffix}"
+        if library.is_file():
+            return library
+    raise SystemExit(f"no built native library for this Python in {package}")
 
 
 @contextmanager
