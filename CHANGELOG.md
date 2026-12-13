@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Update complex-bessel to 0.5.0. This fixes Hankel functions returning zero
+  for large arguments, including `special.hankel1(86, 1e9)`.
 - Support uv 0.13 in development and restore the framework dependency checks
   and Clippy checks on stable Rust.
 - Compare builds with the active Python's native library when a checkout
